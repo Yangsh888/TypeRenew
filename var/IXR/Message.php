@@ -23,8 +23,6 @@ class Message
 
     public function parse(): bool
     {
-        $this->message = preg_replace('/<\?xml(.*)?\?' . '>/', '', $this->message);
-
         if (trim($this->message) == '') {
             return false;
         }

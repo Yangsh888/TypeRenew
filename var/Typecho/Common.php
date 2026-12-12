@@ -541,6 +541,11 @@ EOF;
             return isset($a) && $a !== '' ? $a : $b;
         }
 
+        public static function stripNul(?string $value): ?string
+        {
+            return isset($value) ? str_replace("\0", '', $value) : null;
+        }
+
         public static function strLen(string $str): int
         {
             return mb_strlen($str, 'UTF-8');

@@ -44,7 +44,7 @@ class Comments extends Base implements QueryInterface, RowFilterInterface, Prima
             'url'      => Common::strBy($rows['url'] ?? null),
             'ip'       => Common::strBy($rows['ip'] ?? null, $this->request->getIp()),
             'agent'    => Common::strBy($rows['agent'] ?? null, $this->request->getAgent()),
-            'text'     => Common::strBy($rows['text'] ?? null),
+            'text'     => Common::stripNul(Common::strBy($rows['text'] ?? null)),
             'type'     => Common::strBy($rows['type'] ?? null, 'comment'),
             'status'   => Common::strBy($rows['status'] ?? null, 'approved'),
             'parent'   => empty($rows['parent']) ? 0 : $rows['parent'],
@@ -81,7 +81,7 @@ class Comments extends Base implements QueryInterface, RowFilterInterface, Prima
             'author' => Common::strBy($rows['author'] ?? null),
             'mail'   => Common::strBy($rows['mail'] ?? null),
             'url'    => Common::strBy($rows['url'] ?? null),
-            'text'   => Common::strBy($rows['text'] ?? null),
+            'text'   => Common::stripNul(Common::strBy($rows['text'] ?? null)),
         ];
 
         if (array_key_exists('status', $rows)) {

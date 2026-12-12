@@ -57,7 +57,7 @@ class Contents extends Base implements QueryInterface, RowFilterInterface, Prima
                 ? null : htmlspecialchars($rows['title']),
             'created'      => empty($rows['created']) ? $this->options->time : $rows['created'],
             'modified'     => $this->options->time,
-            'text'         => Common::strBy($rows['text'] ?? null),
+            'text'         => Common::stripNul(Common::strBy($rows['text'] ?? null)),
             'order'        => empty($rows['order']) ? 0 : intval($rows['order']),
             'authorId'     => $rows['authorId'] ?? $this->user->uid,
             'template'     => Common::strBy($rows['template'] ?? null),
@@ -136,7 +136,7 @@ class Contents extends Base implements QueryInterface, RowFilterInterface, Prima
             'title'        => !isset($rows['title']) || strlen($rows['title']) === 0
                 ? null : htmlspecialchars($rows['title']),
             'order'        => empty($rows['order']) ? 0 : intval($rows['order']),
-            'text'         => Common::strBy($rows['text'] ?? null),
+            'text'         => Common::stripNul(Common::strBy($rows['text'] ?? null)),
             'template'     => Common::strBy($rows['template'] ?? null),
             'type'         => Common::strBy($rows['type'] ?? null, 'post'),
             'status'       => Common::strBy($rows['status'] ?? null, 'publish'),

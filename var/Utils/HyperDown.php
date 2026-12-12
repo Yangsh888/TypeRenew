@@ -4,6 +4,8 @@ namespace Utils;
 
 class HyperDown
 {
+    private const MAX_QUOTE_DEPTH = 32;
+
     private $_commonWhiteList = 'kbd|b|i|strong|em|sup|sub|br|code|del|a|hr|small';
 
     private $_blockHtmlTags = 'p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|address|form|fieldset|iframe|hr|legend|article|section|nav|aside|hgroup|header|footer|figcaption|svg|script|noscript';
@@ -17,6 +19,8 @@ class HyperDown
     private $_html = false;
 
     private $_line = false;
+
+    private $_quoteDepth = 0;
 
     private $blockParsers = [
         ['code', 10],
@@ -62,6 +66,7 @@ class HyperDown
         $this->_holders = [];
         $this->_uniqid = md5(uniqid());
         $this->_id = 0;
+        $this->_quoteDepth = 0;
 
         if ($this->_parsers === []) {
             foreach ($this->blockParsers as $parser) {
@@ -1054,12 +1059,23 @@ class HyperDown
 
     private function parseQuote(array $lines, $value, int $start): string
     {
+        $flat = $this->_quoteDepth >= self::MAX_QUOTE_DEPTH;
         foreach ($lines as &$line) {
-            $line = preg_replace("/^\s*> ?/", '', $line);
+            $line = $flat
+                ? preg_replace("/^(?:\s*> ?)+/", '', $line)
+                : preg_replace("/^\s*> ?/", '', $line);
         }
         $str = implode("\n", $lines);
 
-        return preg_match("/^\s*$/", $str) ? '' : '<blockquote>' . $this->parse($str, true, $start) . '</blockquote>';
+        if (preg_match("/^\s*$/", $str)) {
+            return '';
+        }
+
+        $this->_quoteDepth++;
+        $html = '<blockquote>' . $this->parse($str, true, $start) . '</blockquote>';
+        $this->_quoteDepth--;
+
+        return $html;
     }
 
     private function parseList(array $lines, $value, int $start): string
