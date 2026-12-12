@@ -36,15 +36,29 @@
     --tr-table-head-bg: rgba(15, 23, 42, 0.04);
     --tr-row-hover-bg: rgba(2, 6, 23, 0.02);
 
-    --tr-accent-soft: rgb(var(--tr-accent-rgb) / 0.12);
-    --tr-accent-strong: var(--tr-accent-2);
+    /* 层级阶梯：数值保持原有相对关系，新增层级请在相邻档位间取值 */
+    --tr-z-topbar: 40;
+    --tr-z-overlay: 49;
+    --tr-z-sidebar: 50;
+    --tr-z-pop: 60;
+    --tr-z-modal: 80;
+    --tr-z-modal-dialog: 81;
+    --tr-z-widget: 110;
+    --tr-z-widget-overlay: 109;
+    --tr-z-preview: 120;
+    --tr-z-preview-cancel: 121;
+    --tr-z-toast: 130;
+    --tr-z-auth-switch: 300;
+    --tr-z-fullscreen: 1240;
+    --tr-z-fullscreen-bar: 1250;
+    --tr-z-fullscreen-preview: 1260;
+    --tr-z-dropdown: 3000;
 
     --tr-radius-pill: 999px;
 
     --tr-success: #0f766e;
     --tr-warning: #b45309;
     --tr-danger: #dc2626;
-    --tr-danger-rgb: 239 68 68;
 }
 
 body.tr-admin {
@@ -125,7 +139,7 @@ body.tr-admin a:hover {
     flex-direction: column;
     background: var(--tr-surface);
     border-right: 1px solid var(--tr-border);
-    z-index: 50;
+    z-index: var(--tr-z-sidebar);
     overflow: hidden;
     transition: width .18s ease, transform .18s ease;
 }
@@ -363,7 +377,7 @@ body.tr-admin a:hover {
 .tr-topbar {
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: var(--tr-z-topbar);
     height: var(--tr-topbar-h);
     display: flex;
     flex-direction: row;
@@ -517,7 +531,7 @@ body.tr-admin .tr-topbar a:focus {
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
-    z-index: 60;
+    z-index: var(--tr-z-pop);
     display: none;
     grid-template-columns: 1fr;
     gap: 6px;
@@ -607,7 +621,7 @@ body.tr-admin.tr-cmd-open {
     position: fixed;
     inset: 0;
     background: rgba(2, 6, 23, 0.52);
-    z-index: 80;
+    z-index: var(--tr-z-modal);
 }
 
 .tr-cmd-dialog {
@@ -621,7 +635,7 @@ body.tr-admin.tr-cmd-open {
     background: var(--tr-surface);
     box-shadow: 0 30px 80px rgba(2, 6, 23, 0.35);
     backdrop-filter: blur(18px);
-    z-index: 81;
+    z-index: var(--tr-z-modal-dialog);
     overflow: hidden;
 }
 
@@ -764,7 +778,6 @@ html.tr-theme-dark body {
     --tr-success: #34d399;
     --tr-warning: #f59e0b;
     --tr-danger: #fca5a5;
-    --tr-danger-rgb: 248 113 113;
 }
 
 
@@ -872,7 +885,7 @@ html.tr-theme-dark body.tr-admin .tr-legend-label {
 }
 
 html.tr-theme-dark body.tr-admin .tr-legend-row strong {
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .tr-donut svg circle:nth-child(1) {
@@ -904,7 +917,7 @@ html.tr-theme-dark body.tr-admin .tr-pill {
 
 html.tr-theme-dark body.tr-admin .tr-pill:hover,
 html.tr-theme-dark body.tr-admin .tr-topbar-ext a:hover {
-    background: rgba(148, 163, 184, 0.08);
+    background: var(--tr-table-head-bg);
     color: rgba(226, 232, 240, 0.92);
 }
 
@@ -916,7 +929,7 @@ html.tr-theme-dark body.tr-admin .tr-pill.tr-pill-accent {
 
 html.tr-theme-dark body.tr-admin .tr-topbar a:hover,
 html.tr-theme-dark body.tr-admin .tr-topbar a:focus {
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .tr-btn-icon {
@@ -926,8 +939,8 @@ html.tr-theme-dark body.tr-admin .tr-btn-icon {
 }
 
 html.tr-theme-dark body.tr-admin .tr-btn-icon:hover {
-    background: rgba(148, 163, 184, 0.10);
-    border-color: rgba(96, 165, 250, 0.22);
+    background: var(--tr-hover-bg);
+    border-color: rgb(var(--tr-accent-rgb) / 0.22);
 }
 
 html.tr-theme-dark body.tr-admin .tr-nav::-webkit-scrollbar-thumb {
@@ -941,19 +954,19 @@ html.tr-theme-dark body.tr-admin .tr-nav > ul > li > menu > li > a {
 }
 
 html.tr-theme-dark body.tr-admin .tr-nav > ul > li.tr-parent-active > a {
-    color: rgba(241, 245, 249, 0.92);
-    background: rgba(96, 165, 250, 0.12);
-    border: 1px solid rgba(96, 165, 250, 0.18);
+    color: var(--tr-text-1);
+    background: rgb(var(--tr-accent-rgb) / 0.12);
+    border: 1px solid rgb(var(--tr-accent-rgb) / 0.18);
 }
 
 html.tr-theme-dark body.tr-admin .tr-nav > ul > li:not(.tr-parent-active) > a:hover,
 html.tr-theme-dark body.tr-admin .tr-nav > ul > li > menu > li > a:hover {
-    background: rgba(148, 163, 184, 0.08);
-    color: rgba(241, 245, 249, 0.92);
+    background: var(--tr-table-head-bg);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .tr-nav > ul > li > menu > li.tr-child-active > a {
-    background: rgba(96, 165, 250, 0.16);
+    background: rgb(var(--tr-accent-rgb) / 0.16);
     color: rgba(241, 245, 249, 0.96);
 }
 
@@ -964,18 +977,18 @@ html.tr-theme-dark body.tr-admin .tr-user-card {
 
 html.tr-theme-dark body.tr-admin .tr-user-avatar {
     border-color: var(--tr-border);
-    background: rgba(148, 163, 184, 0.08);
+    background: var(--tr-table-head-bg);
 }
 
 html.tr-theme-dark body.tr-admin .tr-user-actions a:hover {
-    background: rgba(148, 163, 184, 0.10);
-    border-color: rgba(96, 165, 250, 0.22);
-    color: rgba(241, 245, 249, 0.92);
+    background: var(--tr-hover-bg);
+    border-color: rgb(var(--tr-accent-rgb) / 0.22);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .tr-kpi-icon {
-    background: rgba(96, 165, 250, 0.14);
-    color: rgba(241, 245, 249, 0.92);
+    background: rgb(var(--tr-accent-rgb) / 0.14);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .tr-kpi-icon .tr-ico {
@@ -983,8 +996,8 @@ html.tr-theme-dark body.tr-admin .tr-kpi-icon .tr-ico {
 }
 
 html.tr-theme-dark body.tr-admin .tr-kpi-icon.tr-tone-ink {
-    background: rgba(148, 163, 184, 0.10);
-    color: rgba(241, 245, 249, 0.82);
+    background: var(--tr-hover-bg);
+    color: var(--tr-text-2);
 }
 
 html.tr-theme-dark body.tr-admin .tr-btn {
@@ -994,13 +1007,13 @@ html.tr-theme-dark body.tr-admin .tr-btn {
 }
 
 html.tr-theme-dark body.tr-admin .tr-btn:hover {
-    background: rgba(148, 163, 184, 0.10);
-    border-color: rgba(148, 163, 184, 0.22);
+    background: var(--tr-hover-bg);
+    border-color: var(--tr-hover-border);
     color: rgba(241, 245, 249, 0.94);
 }
 
 html.tr-theme-dark body.tr-admin .tr-btn.primary {
-    border-color: rgba(96, 165, 250, 0.26);
+    border-color: rgb(var(--tr-accent-rgb) / 0.26);
     box-shadow: 0 12px 26px rgba(2, 6, 23, 0.22);
 }
 
@@ -1036,7 +1049,7 @@ html.tr-theme-dark body.tr-admin a.btn.primary {
 
 html.tr-theme-dark body.tr-admin .btn:hover,
 html.tr-theme-dark body.tr-admin a.btn:hover {
-    background: rgba(148, 163, 184, 0.08);
+    background: var(--tr-table-head-bg);
     border-color: rgba(148, 163, 184, 0.20);
 }
 
@@ -1067,13 +1080,13 @@ html.tr-theme-dark body.tr-admin .typecho-page-title h2 {
 }
 
 html.tr-theme-dark body.tr-admin .typecho-page-title > a {
-    background: rgba(96, 165, 250, 0.14);
-    border-color: rgba(96, 165, 250, 0.22);
-    color: rgba(241, 245, 249, 0.92);
+    background: rgb(var(--tr-accent-rgb) / 0.14);
+    border-color: rgb(var(--tr-accent-rgb) / 0.22);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-page-title > a:hover {
-    background: rgba(96, 165, 250, 0.18);
+    background: rgb(var(--tr-accent-rgb) / 0.18);
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-profile .tr-profile-kpi {
@@ -1082,7 +1095,7 @@ html.tr-theme-dark body.tr-admin.tr-page-profile .tr-profile-kpi {
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-profile .tr-profile-kpi-v {
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-profile .tr-profile-kpi-k {
@@ -1129,21 +1142,21 @@ html.tr-theme-dark body.tr-admin .typecho-list table tr:hover td {
 
 html.tr-theme-dark body.tr-admin .typecho-pager li a,
 html.tr-theme-dark body.tr-admin .typecho-pager li span {
-    background: rgba(2, 6, 23, 0.34);
-    color: rgba(241, 245, 249, 0.82);
+    background: var(--tr-pager-bg);
+    color: var(--tr-text-2);
     border-color: var(--tr-border);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-pager li a:hover {
-    background: rgba(148, 163, 184, 0.10);
-    color: rgba(241, 245, 249, 0.92);
-    border-color: rgba(148, 163, 184, 0.22);
+    background: var(--tr-pager-hover-bg);
+    color: var(--tr-text-1);
+    border-color: var(--tr-hover-border);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-pager li.current span {
-    background: rgba(96, 165, 250, 0.16);
+    background: rgb(var(--tr-accent-rgb) / 0.16);
     color: rgba(241, 245, 249, 0.96);
-    border-color: rgba(96, 165, 250, 0.26);
+    border-color: rgb(var(--tr-accent-rgb) / 0.26);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-theme-list h3 {
@@ -1155,7 +1168,7 @@ html.tr-theme-dark body.tr-admin .typecho-theme-list cite {
 }
 
 html.tr-theme-dark body.tr-admin .typecho-theme-list p {
-    color: rgba(241, 245, 249, 0.82);
+    color: var(--tr-text-2);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-theme-list a {
@@ -1169,7 +1182,7 @@ html.tr-theme-dark body.tr-admin .typecho-theme-list a:hover {
 html.tr-theme-dark body.tr-admin .typecho-theme-list td.warning {
     background: rgba(248, 113, 113, 0.10);
     border-color: rgba(248, 113, 113, 0.22);
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-theme-list td.warning * {
@@ -1187,7 +1200,7 @@ html.tr-theme-dark body.tr-admin .dropdown-menu a {
 }
 
 html.tr-theme-dark body.tr-admin .dropdown-menu a:hover {
-    background: rgba(96, 165, 250, 0.12);
+    background: rgb(var(--tr-accent-rgb) / 0.12);
 }
 
 html.tr-theme-dark body.tr-admin input[type=text],
@@ -1225,7 +1238,7 @@ html.tr-theme-dark body.tr-admin input[type=password][readonly],
 html.tr-theme-dark body.tr-admin input[type=email][readonly],
 html.tr-theme-dark body.tr-admin input[type=number][readonly],
 html.tr-theme-dark body.tr-admin textarea[readonly] {
-    background: rgba(148, 163, 184, 0.08);
+    background: var(--tr-table-head-bg);
     color: rgba(160, 174, 192, 0.82);
 }
 
@@ -1246,15 +1259,15 @@ html.tr-theme-dark body.tr-admin .typecho-option-tabs li a {
 }
 
 html.tr-theme-dark body.tr-admin .typecho-option-tabs li a:hover {
-    background: rgba(148, 163, 184, 0.08);
+    background: var(--tr-table-head-bg);
     border-color: rgba(148, 163, 184, 0.20);
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-option-tabs li.current a,
 html.tr-theme-dark body.tr-admin .typecho-option-tabs li.active a {
-    background: rgba(96, 165, 250, 0.16);
-    border-color: rgba(96, 165, 250, 0.24);
+    background: rgb(var(--tr-accent-rgb) / 0.16);
+    border-color: rgb(var(--tr-accent-rgb) / 0.24);
     color: rgba(241, 245, 249, 0.96);
 }
 
@@ -1267,16 +1280,12 @@ html.tr-theme-dark body.tr-admin .tr-settings-tabs a {
 }
 
 html.tr-theme-dark body.tr-admin .tr-settings-tabs a:hover {
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .tr-settings-tabs li.current a {
     color: rgba(241, 245, 249, 0.96);
-    border-bottom-color: rgba(96, 165, 250, 0.72);
-}
-
-html.tr-theme-dark body.tr-admin .tr-tabs-wrap::after {
-    background: linear-gradient(to left, rgba(12, 15, 20, 0.96), transparent);
+    border-bottom-color: rgb(var(--tr-accent-rgb) / 0.72);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-list,
@@ -1330,18 +1339,18 @@ html.tr-theme-dark body.tr-admin .warning {
 }
 
 html.tr-theme-dark body.tr-admin .important {
-    color: rgba(96, 165, 250, 0.92);
+    color: rgb(var(--tr-accent-rgb) / 0.92);
 }
 
 html.tr-theme-dark body.tr-admin details.typecho-post-option > summary {
     border-color: var(--tr-border);
     background: rgba(2, 6, 23, 0.30);
-    color: rgba(241, 245, 249, 0.82);
+    color: var(--tr-text-2);
 }
 
 html.tr-theme-dark body.tr-admin details.typecho-post-option[open] > summary {
-    background: rgba(96, 165, 250, 0.16);
-    border-color: rgba(96, 165, 250, 0.26);
+    background: rgb(var(--tr-accent-rgb) / 0.16);
+    border-color: rgb(var(--tr-accent-rgb) / 0.26);
     color: rgba(241, 245, 249, 0.96);
 }
 
@@ -1359,7 +1368,7 @@ html.tr-theme-dark body.tr-admin cite,
 html.tr-theme-dark body.tr-admin li,
 html.tr-theme-dark body.tr-admin dt,
 html.tr-theme-dark body.tr-admin dd {
-    color: rgba(241, 245, 249, 0.82);
+    color: var(--tr-text-2);
 }
 
 html.tr-theme-dark body.tr-admin hr {
@@ -1384,7 +1393,7 @@ html.tr-theme-dark body.tr-admin .tr-notice-badge {
 }
 
 html.tr-theme-dark body.tr-admin .tr-notice-text {
-    color: rgba(241, 245, 249, 0.82);
+    color: var(--tr-text-2);
 }
 
 html.tr-theme-dark body.tr-admin .tr-notice-close {
@@ -1393,7 +1402,7 @@ html.tr-theme-dark body.tr-admin .tr-notice-close {
 
 html.tr-theme-dark body.tr-admin .tr-notice-close:hover {
     background: var(--tr-hover-bg);
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .tr-notice.tr-success {
@@ -1431,8 +1440,8 @@ html.tr-theme-dark body.tr-admin .tr-notice:not(.tr-success):not(.tr-error) .tr-
 
 html.tr-theme-dark body.tr-admin .btn:focus-visible,
 html.tr-theme-dark body.tr-admin a.btn:focus-visible {
-    border-color: rgba(96, 165, 250, 0.52);
-    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18), var(--tr-shadow-sm);
+    border-color: rgb(var(--tr-accent-rgb) / 0.52);
+    box-shadow: 0 0 0 4px rgb(var(--tr-accent-rgb) / 0.18), var(--tr-shadow-sm);
 }
 
 html.tr-theme-dark body.tr-admin input[type=text]:focus,
@@ -1443,8 +1452,8 @@ html.tr-theme-dark body.tr-admin input[type=number]:focus,
 html.tr-theme-dark body.tr-admin textarea:focus,
 html.tr-theme-dark body.tr-admin select:focus {
     background: rgba(2, 6, 23, 0.30) !important;
-    border-color: rgba(96, 165, 250, 0.50) !important;
-    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.16) !important;
+    border-color: rgb(var(--tr-accent-rgb) / 0.50) !important;
+    box-shadow: 0 0 0 4px rgb(var(--tr-accent-rgb) / 0.16) !important;
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary input[type=text],
@@ -1528,7 +1537,7 @@ html.tr-theme-dark body.tr-admin .token-input-dropdown li {
 }
 
 html.tr-theme-dark body.tr-admin .token-input-dropdown li.token-input-selected-dropdown-item {
-    background: rgba(96, 165, 250, 0.16);
+    background: rgb(var(--tr-accent-rgb) / 0.16);
     color: rgba(241, 245, 249, 0.96);
 }
 
@@ -1559,12 +1568,12 @@ html.tr-theme-dark body.tr-admin .message :is(p, li) {
 }
 
 html.tr-theme-dark body.tr-admin .balloon-button {
-    background: rgba(96, 165, 250, 0.22);
-    color: rgba(241, 245, 249, 0.92);
+    background: rgb(var(--tr-accent-rgb) / 0.22);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .balloon-button:hover {
-    background: rgba(96, 165, 250, 0.30);
+    background: rgb(var(--tr-accent-rgb) / 0.30);
     color: rgba(255, 255, 255, 0.98);
 }
 
@@ -1579,7 +1588,7 @@ html.tr-theme-dark body.tr-admin .ui-widget-content {
 html.tr-theme-dark body.tr-admin .ui-widget-header {
     border-color: var(--tr-border) !important;
     background: rgba(2, 6, 23, 0.34) !important;
-    color: rgba(241, 245, 249, 0.92) !important;
+    color: var(--tr-text-1) !important;
 }
 
 html.tr-theme-dark body.tr-admin .ui-state-default,
@@ -1598,14 +1607,14 @@ html.tr-theme-dark body.tr-admin .ui-widget-content .ui-state-focus,
 html.tr-theme-dark body.tr-admin .ui-widget-header .ui-state-focus {
     border-color: var(--tr-hover-border) !important;
     background: var(--tr-hover-bg) !important;
-    color: rgba(241, 245, 249, 0.92) !important;
+    color: var(--tr-text-1) !important;
 }
 
 html.tr-theme-dark body.tr-admin .ui-state-active,
 html.tr-theme-dark body.tr-admin .ui-widget-content .ui-state-active,
 html.tr-theme-dark body.tr-admin .ui-widget-header .ui-state-active {
-    border-color: rgba(96, 165, 250, 0.34) !important;
-    background: rgba(96, 165, 250, 0.16) !important;
+    border-color: rgb(var(--tr-accent-rgb) / 0.34) !important;
+    background: rgb(var(--tr-accent-rgb) / 0.16) !important;
     color: rgba(241, 245, 249, 0.96) !important;
 }
 
@@ -1676,11 +1685,8 @@ html.tr-theme-dark body.tr-admin #upload-panel .upload-area .upload-file {
 
 html.tr-theme-dark body.tr-admin #upload-panel .upload-area .upload-file:hover {
     color: rgba(191, 219, 254, 0.96);
-}
-
-html.tr-theme-dark body.tr-admin #upload-panel .upload-area .upload-file:hover {
-    background: rgba(148, 163, 184, 0.10);
-    border-color: rgba(148, 163, 184, 0.22);
+    background: var(--tr-hover-bg);
+    border-color: var(--tr-hover-border);
 }
 
 html.tr-theme-dark body.tr-admin #file-list li {
@@ -1729,8 +1735,8 @@ html.tr-theme-dark body.tr-admin .tr-cmd-item {
 html.tr-theme-dark body.tr-admin .tr-cmd-item.is-active,
 html.tr-theme-dark body.tr-admin .tr-cmd-item:hover,
 html.tr-theme-dark body.tr-admin .tr-pop-item:hover {
-    background: rgba(96, 165, 250, 0.12);
-    border-color: rgba(96, 165, 250, 0.22);
+    background: rgb(var(--tr-accent-rgb) / 0.12);
+    border-color: rgb(var(--tr-accent-rgb) / 0.22);
 }
 
 html.tr-theme-dark body.tr-admin .tr-cmd-main {
@@ -1743,12 +1749,12 @@ html.tr-theme-dark body.tr-admin .tr-cmd-ico {
 
 html.tr-theme-dark body.tr-admin .tr-cmd-item.is-active .tr-cmd-ico,
 html.tr-theme-dark body.tr-admin .tr-cmd-item:hover .tr-cmd-ico {
-    color: rgba(96, 165, 250, 0.92);
+    color: rgb(var(--tr-accent-rgb) / 0.92);
 }
 
 html.tr-theme-dark body.tr-admin .tr-cmd-sub,
 html.tr-theme-dark body.tr-admin .tr-pop-item {
-    color: rgba(241, 245, 249, 0.82);
+    color: var(--tr-text-2);
 }
 
 html.tr-theme-dark body.tr-admin .tr-kbd {
@@ -1827,7 +1833,7 @@ html.tr-theme-dark body.tr-admin.tr-page-plugins .tr-panel {
 
 html.tr-theme-dark body.tr-admin.tr-page-backup .tr-dropzone:hover,
 html.tr-theme-dark body.tr-admin.tr-page-upgrade .tr-dropzone:hover {
-    border-color: rgba(96, 165, 250, 0.34);
+    border-color: rgb(var(--tr-accent-rgb) / 0.34);
     background: rgba(2, 6, 23, 0.44);
 }
 
@@ -1836,13 +1842,13 @@ html.tr-theme-dark body.tr-admin.tr-page-upgrade .tr-flow::before {
 }
 
 html.tr-theme-dark body.tr-admin .tr-flow-dot {
-    border-color: rgba(96, 165, 250, 0.40);
-    background: rgba(96, 165, 250, 0.16);
+    border-color: rgb(var(--tr-accent-rgb) / 0.40);
+    background: rgb(var(--tr-accent-rgb) / 0.16);
     color: rgba(241, 245, 249, 0.94);
 }
 
 html.tr-theme-dark body.tr-admin .tr-flow-title {
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin .typecho-page-main > [class*="col-"]::before {
@@ -1858,13 +1864,13 @@ html.tr-theme-dark body.tr-admin.tr-page-write .tr-editor-card {
 html.tr-theme-dark body.tr-admin.tr-page-write .edit-draft-notice {
     border-color: var(--tr-border);
     background: var(--tr-surface-2);
-    color: rgba(241, 245, 249, 0.92);
+    color: var(--tr-text-1);
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-write .edit-draft-notice.is-revision,
 html.tr-theme-dark body.tr-admin.tr-page-write .edit-draft-notice.is-draft {
-    border-color: rgba(96, 165, 250, 0.22);
-    background: rgba(96, 165, 250, 0.08);
+    border-color: rgb(var(--tr-accent-rgb) / 0.22);
+    background: rgb(var(--tr-accent-rgb) / 0.08);
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-write .edit-draft-notice.is-schedule {
@@ -1903,11 +1909,6 @@ html.tr-theme-dark body.tr-admin .tr-feed-list li .tr-link {
 html.tr-theme-dark body.tr-admin .tr-feed-list li .tr-link:hover {
     background: var(--tr-hover-bg);
     border-color: var(--tr-hover-border);
-}
-
-html.tr-theme-dark body.tr-admin #custom-field ul.fields .field {
-    background: var(--tr-surface);
-    border-color: var(--tr-border);
 }
 
 html.tr-theme-dark body.tr-admin #custom-field .add .description {
@@ -1961,7 +1962,7 @@ html.tr-theme-dark body.body-100 .tr-auth-heading p {
 }
 
 html.tr-theme-dark body.body-100 .tr-auth-field label {
-    color: rgba(241, 245, 249, 0.82);
+    color: var(--tr-text-2);
 }
 
 html.tr-theme-dark body.body-100 .tr-auth-field input[type="text"],
@@ -1974,8 +1975,8 @@ html.tr-theme-dark body.body-100 .tr-auth-field input[type="email"] {
 }
 
 html.tr-theme-dark body.body-100 .tr-auth-field input:focus {
-    border-color: rgba(96, 165, 250, 0.50);
-    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.16);
+    border-color: rgb(var(--tr-accent-rgb) / 0.50);
+    box-shadow: 0 0 0 4px rgb(var(--tr-accent-rgb) / 0.16);
     background: rgba(2, 6, 23, 0.30);
 }
 
@@ -1996,7 +1997,7 @@ html.tr-theme-dark body.body-100 .tr-auth-divider span {
 }
 
 html.tr-theme-dark body.body-100 .tr-auth-link {
-    color: rgba(96, 165, 250, 0.92);
+    color: rgb(var(--tr-accent-rgb) / 0.92);
 }
 
 html.tr-theme-dark body.body-100 .tr-auth-link:hover {
@@ -2059,7 +2060,9 @@ html.tr-theme-dark body.tr-admin #custom-field {
 html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .tr-side-stack,
 html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .typecho-option-tabs,
 html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .typecho-post-option,
-html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .category-option {
+html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .category-option,
+html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .category-option ul,
+html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .category-option li {
     background: var(--tr-post-option-bg) !important;
     border-color: var(--tr-border) !important;
 }
@@ -2079,7 +2082,7 @@ body.tr-admin .main {
     position: fixed;
     inset: 0;
     background: rgba(2, 6, 23, 0.45);
-    z-index: 49;
+    z-index: var(--tr-z-overlay);
     touch-action: none;
 }
 
@@ -2302,18 +2305,6 @@ body.tr-admin.tr-sidebar-collapsed .tr-user-actions {
     .tr-grid.cols-3,
     .tr-grid.cols-2 {
         grid-template-columns: 1fr;
-    }
-
-    
-    .tr-kpi-start {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 16px;
-    }
-
-    .tr-spark-stack {
-        width: 100%;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2648,7 +2639,7 @@ body.tr-admin.tr-page-index .tr-actions-grid .tr-btn-square span {
 }
 
 .tr-dot-page {
-    background: rgba(59, 130, 246, 0.52);
+    background: rgb(var(--tr-accent-rgb) / 0.52);
 }
 
 .tr-dot-comment {
@@ -3280,8 +3271,8 @@ body.tr-admin.tr-page-write .edit-draft-notice {
 
 body.tr-admin.tr-page-write .edit-draft-notice.is-revision,
 body.tr-admin.tr-page-write .edit-draft-notice.is-draft {
-    border-color: rgba(59, 130, 246, 0.18);
-    background: rgba(59, 130, 246, 0.05);
+    border-color: rgb(var(--tr-accent-rgb) / 0.18);
+    background: rgb(var(--tr-accent-rgb) / 0.05);
 }
 
 body.tr-admin.tr-page-write .edit-draft-notice.is-schedule {
@@ -3387,7 +3378,7 @@ body.tr-admin.tr-page-write .preview-frame {
     height: 100vh;
     border: 0;
     background: var(--tr-surface);
-    z-index: 120;
+    z-index: var(--tr-z-preview);
 }
 
 body.tr-admin.tr-page-write .preview-frame.preview-loading {
@@ -3405,7 +3396,7 @@ body.tr-admin.tr-page-write.preview #btn-cancel-preview {
     position: fixed;
     top: 16px;
     right: 24px;
-    z-index: 121;
+    z-index: var(--tr-z-preview-cancel);
     box-shadow: var(--tr-shadow-sm);
 }
 
@@ -3497,7 +3488,7 @@ body.tr-admin.tr-page-write .tr-write-shell.tr-write-fullscreen p.submit {
     left: calc(var(--tr-sidebar-w) + 24px);
     right: 24px;
     bottom: 20px;
-    z-index: 1250;
+    z-index: var(--tr-z-fullscreen-bar);
     margin: 0;
     padding: 12px 14px;
     border: 1px solid var(--tr-border);
@@ -3522,7 +3513,7 @@ body.tr-admin.tr-page-write .tr-write-shell.tr-write-fullscreen #edit-secondary 
     bottom: calc(var(--tr-write-action-h) + 32px);
     width: min(360px, calc(100vw - 32px));
     max-width: none;
-    z-index: 1240;
+    z-index: var(--tr-z-fullscreen);
     transform: translateX(calc(100% + 24px));
     opacity: 0;
     pointer-events: none;
@@ -3558,7 +3549,7 @@ body.tr-admin.tr-page-write .editor .tr-fullscreen-active {
 }
 
 body.tr-admin.tr-page-write .tr-write-shell.tr-write-fullscreen .preview-frame {
-    z-index: 1260;
+    z-index: var(--tr-z-fullscreen-preview);
 }
 
 body.tr-admin.tr-page-write .tr-write-shell.tr-write-fullscreen .preview-frame.preview-loading {
@@ -3847,7 +3838,7 @@ body.tr-admin .tr-dropzone.tr-dropzone-picked {
 }
 
 html.tr-theme-dark body.tr-admin .tr-dropzone.tr-dropzone-picked {
-    border-color: rgba(96, 165, 250, 0.34);
+    border-color: rgb(var(--tr-accent-rgb) / 0.34);
     background: rgba(2, 6, 23, 0.44);
 }
 
@@ -4046,10 +4037,6 @@ body.tr-admin .typecho-page-main > .typecho-list > .operate-form table {
 
 body.tr-admin .typecho-page-main table.typecho-list-table {
     min-width: 640px;
-}
-
-
-body.tr-admin .typecho-page-main table.typecho-list-table {
     border: 0;
 }
 
@@ -4271,7 +4258,7 @@ body.tr-admin .typecho-list-operate .btn-group.btn-drop {
     flex-wrap: wrap;
     gap: 10px;
     position: relative;
-    z-index: 60;
+    z-index: var(--tr-z-pop);
 }
 
 body.tr-admin .typecho-list-operate .btn,
@@ -4334,6 +4321,7 @@ body.tr-admin .typecho-option-tabs li a {
     background: var(--tr-surface);
     color: rgba(15, 23, 42, 0.78);
     text-decoration: none;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
 
 body.tr-admin .typecho-option-tabs li a:hover {
@@ -4390,6 +4378,7 @@ body.tr-admin .tr-settings-tabs a {
     text-decoration: none;
     border-bottom: 2px solid transparent;
     scroll-snap-align: start;
+    transition: color .18s ease, border-bottom-color .18s ease;
 }
 
 body.tr-admin .tr-settings-tabs a:hover {
@@ -4451,7 +4440,7 @@ body.tr-admin .dropdown-menu {
     background: var(--tr-surface);
     box-shadow: var(--tr-shadow);
     position: absolute;
-    z-index: 3000;
+    z-index: var(--tr-z-dropdown);
 }
 
 body.tr-admin .dropdown-menu li {
@@ -4944,12 +4933,12 @@ body.tr-admin #file-list li .info a:hover {
 }
 
 body.tr-admin .token-input-dropdown {
-    z-index: 110;
+    z-index: var(--tr-z-widget);
 }
 
 body.tr-admin #ui-datepicker-div,
 body.tr-admin .ui-front {
-    z-index: 110 !important;
+    z-index: var(--tr-z-widget) !important;
 }
 
 body.tr-admin #ui-datepicker-div .ui_tpicker_time_input {
@@ -4958,11 +4947,11 @@ body.tr-admin #ui-datepicker-div .ui_tpicker_time_input {
 }
 
 body.tr-admin .ui-widget-overlay {
-    z-index: 109 !important;
+    z-index: var(--tr-z-widget-overlay) !important;
 }
 
 body.tr-admin .ui-dialog {
-    z-index: 110 !important;
+    z-index: var(--tr-z-widget) !important;
 }
 
 body.tr-admin #custom-field {
@@ -5059,7 +5048,7 @@ body.tr-admin .message.popup {
     left: 50%;
     transform: translateX(-50%);
     width: min(720px, calc(100% - 28px));
-    z-index: 130;
+    z-index: var(--tr-z-toast);
     border-radius: 14px;
     border: 1px solid rgba(15, 23, 42, 0.12);
     box-shadow: var(--tr-shadow);
@@ -5517,7 +5506,7 @@ body.body-100 .tr-auth-switch {
     position: fixed;
     top: 14px;
     left: 14px;
-    z-index: 300;
+    z-index: var(--tr-z-auth-switch);
 }
 
 body.body-100 .tr-auth-switch-btn {
@@ -6051,7 +6040,7 @@ html.tr-theme-dark body.tr-admin.tr-page-plugins .tr-plugin-version-hint.is-erro
 
 html.tr-theme-dark body.tr-admin.tr-page-plugins .tr-plugin-version-badge {
     color: rgba(226, 232, 240, 0.88);
-    background: rgba(148, 163, 184, 0.14);
+    background: var(--tr-border);
     border-color: rgba(148, 163, 184, 0.16);
 }
 
@@ -6076,11 +6065,11 @@ html.tr-theme-dark body.tr-admin.tr-page-plugins .tr-plugin-version-badge.is-fai
 html.tr-theme-dark body.tr-admin.tr-page-plugins .tr-plugin-version-badge.is-unofficial {
     color: #cbd5e1;
     background: rgba(100, 116, 139, 0.18);
-    border-color: rgba(148, 163, 184, 0.22);
+    border-color: var(--tr-hover-border);
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-plugins .tr-plugin-version-badge:focus-visible {
-    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.3);
+    box-shadow: 0 0 0 2px rgb(var(--tr-accent-rgb) / 0.3);
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-plugins .tr-plugin-version-badge[data-tip]::before {
@@ -6231,7 +6220,7 @@ html.tr-theme-dark body.tr-admin.tr-page-manage-comments .tr-comment-actions .tr
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-manage-comments .tr-comment-actions .tr-comment-op.is-actionable:focus-visible {
-    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.34);
+    box-shadow: 0 0 0 2px rgb(var(--tr-accent-rgb) / 0.34);
 }
 
 html.tr-theme-dark body.tr-admin.tr-page-manage-comments .tr-comment-actions .tr-comment-op.tone-ok {
@@ -6686,7 +6675,10 @@ body.tr-admin #edit-secondary .typecho-post-option + .typecho-post-option {
 @media (prefers-reduced-motion: reduce) {
     .tr-shell,
     .tr-btn-icon,
-    .tr-btn {
+    .tr-btn,
+    .tr-panel-tab,
+    body.tr-admin .typecho-option-tabs li a,
+    body.tr-admin .tr-settings-tabs a {
         transition: none;
     }
 
@@ -6694,26 +6686,6 @@ body.tr-admin #edit-secondary .typecho-post-option + .typecho-post-option {
     html.tr-theme-anim body.tr-admin * {
         transition: none !important;
     }
-}
-
-html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .typecho-post-option,
-html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .category-option,
-html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .category-option ul,
-html.tr-theme-dark body.tr-admin.tr-page-write #edit-secondary .category-option li {
-    background: var(--tr-post-option-bg) !important;
-    border-color: var(--tr-border) !important;
-}
-
-html.tr-theme-dark body.tr-admin .typecho-list-table,
-html.tr-theme-dark body.tr-admin .typecho-theme-list,
-html.tr-theme-dark body.tr-admin .typecho-post-option,
-html.tr-theme-dark body.tr-admin #custom-field,
-html.tr-theme-dark body.tr-admin #upload-panel,
-html.tr-theme-dark body.tr-admin .typecho-page-main > [class*="col-"]::before,
-html.tr-theme-dark body.tr-admin .tr-card .typecho-list-table,
-html.tr-theme-dark body.tr-admin .tr-compact-table {
-    background: rgba(2, 6, 23, 0.26) !important;
-    border-color: var(--tr-border) !important;
 }
 
 .tr-cmd-group {
@@ -6762,7 +6734,7 @@ html.tr-theme-dark body.tr-admin .tr-cmd-group {
 }
 
 html.tr-theme-dark body.tr-admin .tr-cmd-mark {
-    background: rgba(96, 165, 250, 0.22);
+    background: rgb(var(--tr-accent-rgb) / 0.22);
 }
 
 html.tr-theme-dark body.tr-admin .tr-cmd-empty {
@@ -6771,6 +6743,17 @@ html.tr-theme-dark body.tr-admin .tr-cmd-empty {
 
 .tr-submit-hidden {
     display: none !important;
+}
+
+/* 焦点环：深色模式下 .tr-btn.primary 等变体特异性更高，会覆盖 border-color/box-shadow，
+   故改用无竞争的 outline，保证各主题下键盘焦点始终可见 */
+.tr-btn:focus-visible,
+.tr-btn-icon:focus-visible,
+.tr-pill:focus-visible,
+.tr-nav > ul > li > a:focus-visible,
+.tr-panel-tab:focus-visible {
+    outline: 2px solid rgb(var(--tr-accent-rgb) / 0.72);
+    outline-offset: 2px;
 }
 
 
