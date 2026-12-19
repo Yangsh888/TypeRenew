@@ -1,6 +1,6 @@
 # TypeRenew - 基于 Typecho 焕新的现代化 CMS 程序
 
-[![PHP Version](https://img.shields.io/static/v1?label=PHP&message=8.0%20-%208.5&color=777BB4&style=flat-square&logo=php)](https://github.com/Yangsh888/TypeRenew)
+[![PHP Version](https://img.shields.io/static/v1?label=PHP&message=8.0%20-%208.6&color=777BB4&style=flat-square&logo=php)](https://github.com/Yangsh888/TypeRenew)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0+-4479A1?style=flat-square&logo=mysql)](https://github.com/Yangsh888/TypeRenew)
 [![License](https://img.shields.io/badge/License-GPL%20v2-green?style=flat-square)](https://github.com/Yangsh888/TypeRenew/blob/main/LICENSE)
 [![Based on](https://img.shields.io/badge/Based%20on-Typecho%201.3.0-orange?style=flat-square)](https://github.com/typecho/typecho)
@@ -243,7 +243,7 @@ TypeRenew 的开发建立在以下开源项目的基础上：
 
 # TypeRenew - A Modern CMS Renewed from Typecho
 
-[![PHP Version](https://img.shields.io/static/v1?label=PHP&message=8.0%20-%208.5&color=777BB4&style=flat-square&logo=php)](https://github.com/Yangsh888/TypeRenew)
+[![PHP Version](https://img.shields.io/static/v1?label=PHP&message=8.0%20-%208.6&color=777BB4&style=flat-square&logo=php)](https://github.com/Yangsh888/TypeRenew)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0+-4479A1?style=flat-square&logo=mysql)](https://github.com/Yangsh888/TypeRenew)
 [![License](https://img.shields.io/badge/License-GPL%20v2-green?style=flat-square)](https://github.com/Yangsh888/TypeRenew/blob/main/LICENSE)
 [![Based on](https://img.shields.io/badge/Based%20on-Typecho%201.3.0-orange?style=flat-square)](https://github.com/typecho/typecho)
