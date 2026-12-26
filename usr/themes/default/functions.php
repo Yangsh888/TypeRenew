@@ -3,14 +3,43 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
 function themeConfig($form)
 {
+    $brandType = new \Typecho\Widget\Helper\Form\Element\Select(
+        'brandType',
+        [
+            'icon'  => _t('图标 + 站点标题'),
+            'logo'  => _t('长条形 Logo (替换标题)'),
+            'title' => _t('仅站点标题')
+        ],
+        'icon',
+        _t('站点标识样式'),
+        _t('图标模式下未填写图片地址时使用主题内置的 TypeRenew 图标')
+    );
+    $form->addInput($brandType);
+
     $logoUrl = new \Typecho\Widget\Helper\Form\Element\Text(
         'logoUrl',
         null,
         null,
         _t('站点 LOGO 地址'),
-        _t('在这里填入一个图片 URL 地址, 以在网站标题前加上一个 LOGO')
+        _t('在这里填入一个图片 URL 地址, 图标模式下显示在站点标题前, 长条形 Logo 模式下替换站点标题')
     );
-    $form->addInput($logoUrl->addRule('url', _t('请填写一个合法的URL地址')));
+    $form->addInput($logoUrl->addRule(static function ($value): bool {
+        if (!is_string($value)) {
+            return false;
+        }
+
+        $value = trim($value);
+
+        if ($value === '') {
+            return true;
+        }
+
+        if (str_starts_with($value, '/')) {
+            return !str_starts_with($value, '//');
+        }
+
+        return \Typecho\Validate::url($value);
+    }, _t('请填写一个合法的URL地址')));
 
     $colorSchema = new \Typecho\Widget\Helper\Form\Element\Select(
         'colorSchema',
@@ -45,7 +74,7 @@ function themeConfig($form)
         null,
         null,
         _t('页脚附加内容'),
-        _t('显示在页脚版权信息下方, 仅支持纯文本')
+        _t('显示在页脚版权信息下方, 仅支持纯文本; 使用 &lt;icp&gt;备案号&lt;/icp&gt; 可输出链接到工信部备案查询页的备案号')
     );
     $form->addInput($footerText);
 }
@@ -54,6 +83,57 @@ function themeOption(\Widget\Options $options, string $name, $default = null)
 {
     $value = $options->{$name};
     return $value === null ? $default : $value;
+}
+
+function themeBrand(\Widget\Options $options): array
+{
+    $image = themeOption($options, 'logoUrl', '');
+    $image = is_string($image) ? trim($image) : '';
+    $type = themeOption($options, 'brandType', null);
+
+    if ($type === null) {
+        $type = $image === '' ? 'icon' : 'logo';
+    }
+
+    if (!is_string($type) || !in_array($type, ['icon', 'logo', 'title'], true)) {
+        $type = 'icon';
+    }
+
+    if ($type === 'logo' && $image === '') {
+        $type = 'title';
+    }
+
+    if ($type === 'icon' && $image === '') {
+        $image = \Typecho\Common::url('icon.svg', $options->themeUrl);
+    }
+
+    return ['type' => $type, 'image' => $image];
+}
+
+function themeRenderFooterText(string $text): void
+{
+    $parts = preg_split('#(<icp>.*?</icp>)#is', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+
+    if (!is_array($parts)) {
+        echo htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+        return;
+    }
+
+    foreach ($parts as $part) {
+        if (preg_match('#^<icp>(.*)</icp>$#is', $part, $matches)) {
+            $number = trim($matches[1]);
+
+            if ($number === '') {
+                continue;
+            }
+
+            echo '<a class="footer-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">'
+                . htmlspecialchars($number, ENT_QUOTES, 'UTF-8') . '</a>';
+            continue;
+        }
+
+        echo htmlspecialchars($part, ENT_QUOTES, 'UTF-8');
+    }
 }
 
 function themeSidebarModules(\Widget\Options $options): array

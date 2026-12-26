@@ -189,6 +189,25 @@ img {
     text-decoration: none;
 }
 
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    max-width: 100%;
+}
+
+.site-icon {
+    width: 28px;
+    height: 32px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.site-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .site-logo img {
     display: block;
     max-height: 36px;

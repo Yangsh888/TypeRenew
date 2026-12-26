@@ -51,13 +51,19 @@
 
 <header class="site-header">
     <div class="container header-inner">
+        <?php $brand = themeBrand($this->options); ?>
         <div class="site-branding">
-            <?php if ($this->options->logoUrl): ?>
+            <?php if ($brand['type'] === 'logo'): ?>
                 <a class="site-logo" href="<?php $this->options->siteUrl(); ?>">
-                    <img src="<?php $this->options->logoUrl() ?>" alt="<?php $this->options->title() ?>"/>
+                    <img src="<?php echo htmlspecialchars($brand['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars((string) $this->options->title, ENT_QUOTES, 'UTF-8'); ?>"/>
                 </a>
             <?php else: ?>
-                <a class="site-title" href="<?php $this->options->siteUrl(); ?>"><?php $this->options->title() ?></a>
+                <a class="site-brand" href="<?php $this->options->siteUrl(); ?>">
+                    <?php if ($brand['type'] === 'icon'): ?>
+                        <img class="site-icon" src="<?php echo htmlspecialchars($brand['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="" width="28" height="32"/>
+                    <?php endif; ?>
+                    <span class="site-title"><?php echo htmlspecialchars((string) $this->options->title, ENT_QUOTES, 'UTF-8'); ?></span>
+                </a>
             <?php endif; ?>
             <?php if ($this->options->description): ?>
                 <p class="site-description"><?php echo htmlspecialchars((string) $this->options->description, ENT_QUOTES, 'UTF-8'); ?></p>

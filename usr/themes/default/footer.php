@@ -9,8 +9,8 @@
             &copy; <?php echo date('Y'); ?> <a href="<?php $this->options->siteUrl(); ?>"><?php $this->options->title(); ?></a>
         </p>
         <?php $footerText = themeOption($this->options, 'footerText', ''); ?>
-        <?php if (is_string($footerText) && $footerText !== ''): ?>
-            <p class="footer-text"><?php echo htmlspecialchars($footerText, ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php if (is_string($footerText) && trim($footerText) !== ''): ?>
+            <p class="footer-text"><?php themeRenderFooterText($footerText); ?></p>
         <?php endif; ?>
         <p class="footer-links">
             <a href="<?php $this->options->feedUrl(); ?>"><?php echo themeIcon('rss', 12); ?><?php _e('文章 RSS'); ?></a>
