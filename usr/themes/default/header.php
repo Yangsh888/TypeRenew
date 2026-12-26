@@ -10,7 +10,7 @@
             'tag'      => _t('标签 %s 下的文章'),
             'author'   => _t('%s 发布的文章')
         ], '', ' - '); ?><?php $this->options->title(); ?></title>
-    
+
     <?php
         $defaultSchema = $this->options->colorSchema ?? 'auto';
         $defaultSchemaJson = \Typecho\Common::jsonEncode(
@@ -38,14 +38,17 @@
                 if (isDark) {
                     document.documentElement.setAttribute('data-theme', 'dark');
                 }
+                document.documentElement.classList.add('js');
             })();
         </script>";
     ?>
-    
+
     <link rel="stylesheet" href="<?php $this->options->themeUrl('style.css'); ?>">
     <?php $this->header(); ?>
 </head>
 <body>
+<a class="skip-link" href="#main"><?php _e('跳到正文'); ?></a>
+
 <header class="site-header">
     <div class="container header-inner">
         <div class="site-branding">
@@ -56,36 +59,45 @@
             <?php else: ?>
                 <a class="site-title" href="<?php $this->options->siteUrl(); ?>"><?php $this->options->title() ?></a>
             <?php endif; ?>
+            <?php if ($this->options->description): ?>
+                <p class="site-description"><?php echo htmlspecialchars((string) $this->options->description, ENT_QUOTES, 'UTF-8'); ?></p>
+            <?php endif; ?>
         </div>
-        <nav class="site-nav" aria-label="<?php _e('全局导航'); ?>">
-            <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-label="<?php _e('展开导航'); ?>">
-            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-            </label>
-            <ul class="nav-menu" role="menubar">
-                <li role="none"><a role="menuitem" <?php if ($this->is('index')): ?> class="active"<?php endif; ?> href="<?php $this->options->siteUrl(); ?>"><?php _e('首页'); ?></a></li>
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="<?php _e('展开导航'); ?>">
+            <?php echo themeIcon('menu', 20); ?>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="<?php _e('全局导航'); ?>">
+            <ul class="nav-menu">
+                <li>
+                    <a<?php if ($this->is('index')): ?> class="active" aria-current="page"<?php endif; ?> href="<?php $this->options->siteUrl(); ?>"><?php _e('首页'); ?></a>
+                </li>
                 <?php \Widget\Contents\Page\Rows::alloc()->to($pages); ?>
                 <?php while ($pages->next()): ?>
-                    <li role="none"><a role="menuitem" <?php if ($this->is('page', $pages->slug)): ?> class="active"<?php endif; ?> href="<?php $pages->permalink(); ?>"><?php $pages->title(); ?></a></li>
+                    <li>
+                        <a<?php if ($this->is('page', $pages->slug)): ?> class="active" aria-current="page"<?php endif; ?> href="<?php $pages->permalink(); ?>"><?php $pages->title(); ?></a>
+                    </li>
                 <?php endwhile; ?>
-                
-                <li role="none">
+
+                <li>
                     <form id="search" method="post" action="<?php $this->options->siteUrl(); ?>" role="search" class="search-form">
-                        <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <?php echo themeIcon('search', 14); ?>
                         <?php $searchQuery = htmlspecialchars((string) ($this->request->keywords ?? $this->request->s ?? ''), ENT_QUOTES, 'UTF-8'); ?>
                         <input type="search" id="s" name="s" class="search-input" placeholder="<?php _e('搜索...'); ?>" aria-label="<?php _e('搜索'); ?>" value="<?php echo $searchQuery; ?>" required />
                     </form>
                 </li>
-                
-                <li role="none">
+
+                <li>
                     <button type="button" id="theme-switch" class="theme-switch" aria-label="<?php _e('切换主题'); ?>" title="<?php _e('切换主题'); ?>">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon" aria-hidden="true">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
+                        <span class="theme-icon theme-icon-moon"><?php echo themeIcon('moon', 18); ?></span>
+                        <span class="theme-icon theme-icon-sun"><?php echo themeIcon('sun', 18); ?></span>
                     </button>
                 </li>
             </ul>
         </nav>
     </div>
 </header>
-<main class="site-main container">
+
+<div class="container layout<?php echo themeSidebarModules($this->options) ? ' has-sidebar' : ''; ?>">
+<main id="main" class="site-main">
